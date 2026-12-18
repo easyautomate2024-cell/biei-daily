@@ -1,6 +1,6 @@
 {
   "series": "美瑛の地区を、宇宙から",
-  "note": "地区の区切りは令和2年国勢調査の字(あざ)。美馬牛駅まわりの市街(美馬牛南・美馬牛北)は美馬牛に含める。人数は載せない。",
+  "note": "地区の区切りは令和2年国勢調査の字(あざ)。美馬牛駅まわりの市街(美馬牛南・美馬牛北)は美馬牛に含める。人数は載せない。線は国勢調査の区切りをもとにしたおおよその境で、拓真館のまわり(拓進と新星の境)だけ住所に合わせて直した(_tools/biei_district_reel/boundary_fix.py)。",
   "episodes": [
     {
       "id": "d0240",
@@ -255,6 +255,80 @@
       ],
       "reel": "https://www.instagram.com/reel/DfozQZeKZku/",
       "published": "2026-11-13"
+    },
+    {
+      "id": "d0470",
+      "no": 5,
+      "name": "拓進",
+      "kana": "たくしん",
+      "lead": "写真ギャラリー・拓真館がある地区",
+      "origin": "「拓進」の名の由来は、まだ見つけられていません。わかったら書き足します。なお、拓真館の名前は、「写真の可能性を切り拓く」という前田真三さんの思いと、この「拓進」という地名から付けられました。",
+      "body": "美馬牛駅から東へ4kmほどの丘の中にある、東西1.5kmほどの小さな地区です。北西の角にある拓真館は、1987年、風景写真家・前田真三さんが、旧千代田小学校の体育館と教室を直して開いた写真ギャラリーです。地区の線は、拓真館のまわりだけ、住所に合わせて直しています。",
+      "seasons": [
+        {
+          "label": "冬",
+          "date": "2026-02-25",
+          "img": "photos/districts/d0470-1.jpg"
+        },
+        {
+          "label": "春",
+          "date": "2026-05-23",
+          "img": "photos/districts/d0470-2.jpg"
+        },
+        {
+          "label": "夏",
+          "date": "2026-07-05",
+          "img": "photos/districts/d0470-3.jpg"
+        },
+        {
+          "label": "秋",
+          "date": "2026-09-23",
+          "img": "photos/districts/d0470-4.jpg"
+        }
+      ],
+      "thennow": {
+        "spot": "拓真館のまわり",
+        "now_note": "「いま」は2009年9〜10月に撮影された空中写真です",
+        "note": "60年前の写真には、千代田小学校の校舎と、校庭の走路が写っています。1970年代の写真にも走路が見えます。校庭だった所には白樺がたくさん植えられ、2009年の写真では、すっかり森になっています。拓真館の敷地には、写真家の前田真三さんが町役場の人たちと一緒に2500本の白樺を植えた「白樺回廊」もあります。まわりの畑も、60年前とくらべると、小さな区画から大きな畑に変わりました。",
+        "items": [
+          {
+            "label": "1960年代",
+            "img": "photos/districts/d0470-then.jpg"
+          },
+          {
+            "label": "いま",
+            "img": "photos/districts/d0470-now.jpg"
+          }
+        ]
+      },
+      "terrain": {
+        "img": "photos/districts/d0470-terrain.jpg",
+        "note": "北西から南東へのびる、ゆるやかな斜面の地区です。拓真館のある北西の角が標高300mほどでいちばん低く、南東へ向かってのぼり、いちばん高い所は360mあまりです。"
+      },
+      "sources": [
+        {
+          "title": "HILLS OF DISTANCE 1971–2021（拓真館 公式サイト）",
+          "url": "https://www.takushinkan.shop/blog/2020/11/02/105226"
+        },
+        {
+          "title": "フォトギャラリー拓真館 アクセス・営業時間（拓真館 公式サイト）",
+          "url": "https://www.takushinkan.shop/blog/2020/11/02/141003"
+        },
+        {
+          "title": "冬の白樺回廊（拓真館 公式X・2020年11月）",
+          "url": "https://x.com/takushinkan/status/1325581269372006400"
+        },
+        {
+          "title": "株式会社拓真館（美瑛町ホームページ・2025年12月時点の写し）",
+          "url": "https://web.archive.org/web/20251210104649/https://www.town.biei.hokkaido.jp/industry/kyujin/takushinkan.html"
+        },
+        {
+          "title": "拓真館（北海道観光公式サイト）",
+          "url": "https://www.visit-hokkaido.jp/spot/detail_10360.html"
+        }
+      ],
+      "reel": "https://www.instagram.com/reel/DgzQbfXhYX8/",
+      "published": "2026-12-18"
     }
   ]
 }
