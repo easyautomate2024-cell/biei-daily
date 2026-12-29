@@ -5,6 +5,14 @@
   "updated_at": "2026-11-17T08:07:30Z",
   "passes": [
     {
+      "date": "2026-12-29",
+      "scene_id": "S2A_54TXP_20261229_1_L2A",
+      "cloud": 77.6,
+      "visible": 0.0,
+      "thumb": "pass-2026-12-29.jpg",
+      "used": false
+    },
+    {
       "date": "2026-12-27",
       "scene_id": "S2C_54TXP_20261227_0_L2A",
       "cloud": 82.2,
@@ -35,17 +43,9 @@
       "visible": 0.3,
       "thumb": "pass-2026-12-12.jpg",
       "used": false
-    },
-    {
-      "date": "2026-12-09",
-      "scene_id": "S2A_54TXP_20261209_1_L2A",
-      "cloud": 91.3,
-      "visible": 0.0,
-      "thumb": "pass-2026-12-09.jpg",
-      "used": false
     }
   ],
-  "checked_at": "2026-12-28T06:57:23Z",
+  "checked_at": "2026-12-29T07:24:47Z",
   "years": [
     {
       "year": 2025,
