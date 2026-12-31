@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>直売所の歩き方 — 今日の美瑛</title>
-<meta name="description" content="美瑛の丘でふいに出会う無人販売所。その仕組みとお作法七ヶ条、季節ごとに並ぶもの、そして確実に買える公式直売スポットの地図。美瑛の恵みは、畑ではなく直売所で。">
+<title>美瑛の直売所の歩き方 — じゃがいもやアスパラは、いつどこで買える? | 今日の美瑛</title>
+<meta name="description" content="美瑛の直売所の案内。じゃがいも・アスパラ・とうきびが並ぶ時期と、買える公式の直売所の場所・営業時間(冬の営業も)、丘で出会う無人販売所のお作法七ヶ条。">
 <link rel="canonical" href="https://easyautomate2024-cell.github.io/biei-daily/map.html">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:title" content="直売所の歩き方 — 今日の美瑛">
+<meta property="og:title" content="美瑛の直売所の歩き方 — 今日の美瑛">
 <meta property="og:description" content="美瑛の丘でふいに出会う無人販売所。その仕組みとお作法、季節ごとに並ぶもの。買うことが、いちばんの応援です。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://easyautomate2024-cell.github.io/biei-daily/map.html">
@@ -76,6 +76,12 @@
 }
 .stand-type.ja { background: #e9f6ef; color: #1a7f4e; }
 .stand-type.michi { background: #eef4fb; color: #1c6ea4; }
+.stand-type.choku { background: #fdf8ec; color: #8a6215; }
+#potato { scroll-margin-top: 72px; }
+.potato-list { list-style: none; margin: 14px 0 0; padding: 0; }
+.potato-list li { border-top: 1px solid var(--border); padding: 12px 0; font-size: 14.5px; color: var(--muted); }
+.potato-list li:first-child { border-top: none; }
+.potato-list strong { color: var(--text); display: block; font-size: 15.5px; }
 .stand-meta { font-size: 13px; color: var(--muted); margin-top: 3px; }
 .stand-note { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
 .stand-link { font-size: 12.5px; }
@@ -189,7 +195,19 @@
       春はアスパラ、夏はとうきびやトマト、秋はじゃがいもとかぼちゃ——台の上は丘の色ごよみと同じ速さで移ろいます。
       切り花や卵に出会えることも。<strong>何が並ぶかは、その日の畑しだい</strong>です。
     </p>
-    <p class="note">※ 平年の目安です。天候・入荷状況により異なります。</p>
+    <p class="note">※ 美瑛選果の販売時期(<a href="https://bieisenka.jp/product/" rel="noopener">取り扱い商品</a>)をもとにした、平年の目安です。天候・入荷状況により異なります。</p>
+  </section>
+
+  <section class="card" id="potato">
+    <p class="eyebrow">Potato</p>
+    <h2>美瑛のじゃがいもは、いつ・どこで買える?</h2>
+    <p>美瑛のじゃがいもが出回るのは、秋から1月ごろと、雪がとけた春の2回です。</p>
+    <ul class="potato-list">
+      <li><strong>秋から1月ごろ — じゃがいも</strong>美瑛選果では、10月から1月が販売の時期です。冬に行くときは、残っているかを電話(0166-92-4400)で確かめてからが安心です。</li>
+      <li><strong>4月下旬から5月中旬 — 越冬じゃがいも</strong>雪の冷たさの中で冬を越させ、甘みを増したじゃがいもです。美瑛選果のオンラインストアでは、この時期に発送されます。</li>
+      <li><strong>畑に近い直売所は、5月から10月</strong>北美瑛駅のそばのポテトファクトリーでは、じゃがいもなどの野菜を直売しています。並ぶ野菜は時期で変わり、冬は休みです。</li>
+    </ul>
+    <p class="note">出典: <a href="https://bieisenka.jp/product/" rel="noopener">美瑛選果</a> / <a href="https://store.bieisenka.jp/view/category/overwinter-potato" rel="noopener">美瑛選果オンラインストア</a> / <a href="https://www.biei-hokkaido.jp/ja/facility/potetofactory" rel="noopener">美瑛町観光協会</a>(2027年1月1日に確認)</p>
   </section>
 
   <section class="card">
@@ -204,6 +222,7 @@
       <span><span class="legend-dot" style="background:#1a7f4e"></span>JA直売所</span>
       <span><span class="legend-dot" style="background:#1c6ea4"></span>道の駅</span>
     </div>
+    <p class="note">地図の印は、正確な場所を確かめられた施設だけです。ほかの直売所は、下の「Googleマップで開く」から探せます。</p>
     <div id="stand-list"></div>
     <p class="note">※ 公に案内されている施設のみ掲載しています。営業時間は季節で変わるため、最終確認日(<span id="checked-date">--</span>)以降に変更されている可能性があります。</p>
   </section>
@@ -228,20 +247,21 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+// 美瑛選果の「取り扱い商品」の販売時期(2027-01-01 確認)をもとにした月別の目安
 // ── 旬の売り物(平年の目安・月別) ──────────────────────
 const SHUN = {
-  1: ["雪室越冬じゃがいも", "米・小麦製品", "農産加工品(選果市場は通年営業)"],
-  2: ["雪室越冬じゃがいも", "米・小麦製品", "農産加工品(選果市場は通年営業)"],
-  3: ["雪室越冬じゃがいも(甘みのピーク)", "米・小麦製品", "農産加工品"],
-  4: ["越冬じゃがいも", "山菜(走り)", "米・加工品"],
-  5: ["グリーンアスパラ(最盛期)", "山菜", "越冬じゃがいも"],
-  6: ["グリーンアスパラ(終盤)", "いちご", "朝採りレタス・青菜"],
-  7: ["朝採り野菜(ズッキーニ・ブロッコリー)", "新じゃが(走り)", "メロン(下旬〜)"],
-  8: ["スイートコーン(最盛期)", "メロン", "トマト・枝豆"],
-  9: ["じゃがいも(男爵・きたあかり等)", "かぼちゃ", "玉ねぎ"],
-  10: ["じゃがいも・かぼちゃ", "豆類", "新米"],
-  11: ["貯蔵じゃがいも・かぼちゃ", "米・小麦製品", "加工品"],
-  12: ["雪室越冬じゃがいも", "米・小麦製品", "農産加工品(選果市場は通年営業)"],
+  1: ["じゃがいも(1月ごろまで)", "豆類", "米・小麦製品"],
+  2: ["豆類", "米・小麦製品", "農産加工品"],
+  3: ["豆類", "米・小麦製品", "農産加工品"],
+  4: ["アスパラ", "越冬じゃがいも(下旬〜)", "米・小麦製品"],
+  5: ["アスパラ", "越冬じゃがいも(〜中旬)", "軟白長ネギ(下旬〜)"],
+  6: ["アスパラ", "軟白長ネギ", "米・小麦製品"],
+  7: ["メロン", "だいこん", "キャベツ(下旬〜)"],
+  8: ["とうきび", "メロン", "にんじん・だいこん・キャベツ"],
+  9: ["とうきび", "にんじん・だいこん・キャベツ", "新米"],
+  10: ["じゃがいも", "玉ねぎ・かぼちゃ", "ゆり根・豆類", "新米"],
+  11: ["じゃがいも", "玉ねぎ・かぼちゃ", "ゆり根・豆類"],
+  12: ["じゃがいも", "玉ねぎ・ゆり根", "豆類"],
 };
 
 function tokyoMonth() {
@@ -277,9 +297,11 @@ async function main() {
   const listEl = document.getElementById("stand-list");
 
   for (const s of data.stands) {
-    bounds.push([s.lat, s.lon]);
     const gmap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + " 美瑛町")}`;
 
+    // 正確な場所を確かめられた施設だけ、地図に印を置く
+    if (s.lat != null) {
+    bounds.push([s.lat, s.lon]);
     L.circleMarker([s.lat, s.lon], {
       radius: 9,
       color: "#ffffff",
@@ -292,8 +314,9 @@ async function main() {
         `<b>${s.name}</b><br>${s.address}<br>🕐 ${s.hours}<br>` +
         `<a href="${gmap}" target="_blank" rel="noopener">Googleマップで開く</a>`
       );
+    }
 
-    const typeClass = s.type === "JA直売所" ? "ja" : "michi";
+    const typeClass = { "JA直売所": "ja", "道の駅": "michi" }[s.type] || "choku";
     const item = document.createElement("div");
     item.className = "stand-item";
     item.innerHTML =
