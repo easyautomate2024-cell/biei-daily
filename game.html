@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>麦刈りの丘 — 今日の美瑛</title>
-<meta name="description" content="美瑛の丘を、コンバインで走って麦を刈る小さなゲーム。刈り終えると、あなたの畑が衛星からどう見えるかも分かります。">
+<title>麦刈りの丘 — 美瑛の丘で麦を刈る無料ミニゲーム | 今日の美瑛</title>
+<meta name="description" content="コンバインで美瑛の丘を走り、麦を刈り取る無料の小さなゲーム。インストールなしで、スマホでもパソコンでもすぐ遊べます。刈り終えると、あなたの畑が衛星からどう見えるかも分かります。">
+<link rel="canonical" href="https://easyautomate2024-cell.github.io/biei-daily/game.html">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="麦刈りの丘 — 今日の美瑛">
@@ -52,15 +53,33 @@
 </script>
 <link rel="stylesheet" href="style.css?v=15">
 <style>
+/* iPhone が文字を勝手に大きくして、枠からあふれるのを防ぐ */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .game-wrap { max-width: 620px; margin: 0 auto; }
 .stage {
   position: relative; border-radius: 16px; overflow: hidden;
   border: 1px solid var(--border2); background: #9fc3d8;
-  touch-action: none; user-select: none; -webkit-user-select: none;
+  user-select: none; -webkit-user-select: none;
+}
+.stage.run { touch-action: none; }   /* 遊んでいる間だけ、指でページが動かないようにする */
+/* スマホでは、画面いっぱいに近い大きさで遊べるように。見出しは小さく、枠は左右の端まで */
+@media (max-width: 600px) {
+  .hero.small { padding: 14px 16px 12px; }
+  .hero.small .hero-eyebrow { display: none; }
+  .hero.small h1 { font-size: 22px; margin: 0; }
+  .hero.small .hero-sub { font-size: 13px; margin: 2px 0 0; }
+  main { padding-top: 0; }
+  .game-wrap { margin: 0 calc(50% - 50vw); }
+  .stage { border-radius: 0; border-width: 1px 0; }
+  .note-test { padding: 0 16px; }
 }
 .stage canvas#gl { display: block; width: 100%; height: auto; }
 
-.hud { position: absolute; top: 10px; left: 12px; pointer-events: none; }
+/* 左上の札は縦に並べる(字を大きくしている端末でも重ならないように) */
+.hud {
+  position: absolute; top: 10px; left: 12px; z-index: 4; pointer-events: none;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 7px;
+}
 .hud span {
   display: inline-block;
   background: rgba(15, 25, 20, 0.6); color: #fff;
@@ -85,19 +104,31 @@
 
 .ov {
   position: absolute; inset: 0; z-index: 5; padding: 16px 18px;
-  background: rgba(12, 22, 18, 0.84);
+  background: rgba(12, 22, 18, 0.9);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   color: #fff; text-align: center;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: safe center;
   gap: 9px; overflow-y: auto;   /* 文章が増えてもボタンが切れないように */
 }
 .ov.hidden { display: none; }
 .ov h2 { font-size: 21px; margin: 0; color: #fff; }
-.ov p { font-size: 13px; color: rgba(255,255,255,.85); margin: 0; line-height: 1.65; }
+.ov p { font-size: 14px; color: #fff; margin: 0; line-height: 1.6; text-wrap: balance; }
+/* はじめの画面: 読む文は少なく、操作は絵で。ボタンは必ず見える所に */
+#ov { gap: 14px; }
+#ov h2 { font-size: 24px; }
+.how { display: flex; gap: 10px; width: 100%; max-width: 320px; }
+.how div {
+  flex: 1; padding: 12px 6px 10px; border-radius: 12px;
+  background: rgba(255,255,255,.12); font-size: 14px; font-weight: 700; line-height: 1.5;
+}
+.how i { display: block; font-style: normal; font-size: 26px; line-height: 1.2; }
+#ov .btn { font-size: 18px; padding: 14px 44px; margin: 0; }
+#ov .tip { font-size: 13px; color: rgba(255,255,255,.8); }
+.pc { display: none; }
+@media (hover: hover) and (pointer: fine) { .pc { display: inline; } }
 
 /* 視点の切り替え */
 .viewbtn {
-  position: absolute; top: 46px; left: 12px; z-index: 4;
   font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
   background: rgba(15, 25, 20, 0.6); color: #fff;
   border: 1px solid rgba(255,255,255,0.25);
@@ -111,6 +142,7 @@
 }
 .btn:active { transform: scale(.97); }
 .note-test { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+.note-test a { color: var(--accent); }
 /* 結果: 刈り跡を真上から見せる */
 .satbox { display: flex; align-items: center; gap: 13px; margin-top: 2px; }
 .satbox canvas {
@@ -149,14 +181,17 @@
   <div class="game-wrap">
     <div class="stage" id="stage">
       <canvas id="gl"></canvas>
-      <div class="hud"><span id="hud">刈り取り 0%</span></div>
-      <button class="viewbtn" id="view">視点: 後方</button>
-      <button class="viewbtn" id="snd" style="top: 78px;">音: 切</button>
+      <div class="hud">
+        <span id="hud">刈り取り 0%</span>
+        <button class="viewbtn" id="view">視点: 後方</button>
+        <button class="viewbtn" id="snd">音: 切</button>
+      </div>
       <canvas id="map" width="76" height="92"></canvas>
       <div class="pads"><div>◀</div><div>▶</div></div>
       <div class="ov hidden" id="ovEnd">
         <h2 id="endRank">—</h2>
         <p id="endDetail"></p>
+        <p id="endBest"></p>
         <div class="satbox">
           <canvas id="sat" width="82" height="102"></canvas>
           <p>衛星から見ると<br>あなたの畑はこう見えます</p>
@@ -166,12 +201,13 @@
 
       <div class="ov" id="ov">
         <h2>麦刈りの丘</h2>
-        <p><b>画面の左半分・右半分</b>を押すと曲がります(PCは←→)。<br>
-           手を離せばまっすぐ。軽く押せば小さく、押し続ければ大きく曲がります。</p>
-        <p>立っている麦の<b>壁のきわ</b>に刈取部を沿わせるのがコツ。<br>
-           先に<b>畑のふちを1周</b>しておくと、折り返しで刈り残しが出ません。</p>
-        <p>左上の<b>「視点」</b>で 後方 → 広角 → 外観 と切り替わります。</p>
+        <div class="how">
+          <div><i>◀</i>画面の左側を<br>押すと、左へ</div>
+          <div><i>▶</i>画面の右側を<br>押すと、右へ</div>
+        </div>
+        <p>畑の麦を、ぜんぶ刈ったら終わりです。<span class="pc"><br>パソコンでは ← → のキーで。</span></p>
         <button class="btn" id="start">はじめる</button>
+        <p class="tip">コツ：先に畑のふちを1周すると、刈り残しが出にくい</p>
       </div>
     </div>
     <p class="note-test">※ 個人が遊び心で作った小さなゲームです。丘の形や畑の模様は本物ではありません。
@@ -908,7 +944,14 @@
     tc.fillStyle = "#c9a63f";                                // 未収穫の金色
     tc.beginPath(); tc.roundRect(-41, -51, 82, 102, 9); tc.fill();
     tc.restore();
-    tc.globalAlpha = 0.95; tc.drawImage(mcv, 0, 0, w, h); tc.globalAlpha = 1;
+    // 刈り跡。元の絵は真っ白で雪のように見えるので、刈ったあとの麦わらの色に染める
+    const cut = document.createElement("canvas");
+    cut.width = w; cut.height = h;
+    const cc = cut.getContext("2d");
+    cc.drawImage(mcv, 0, 0, w, h);
+    cc.globalCompositeOperation = "source-in";
+    cc.fillStyle = "#e9dcb4"; cc.fillRect(0, 0, w, h);
+    tc.globalAlpha = 0.95; tc.drawImage(cut, 0, 0); tc.globalAlpha = 1;
     sc.imageSmoothingEnabled = false;
     sc.drawImage(tmp, 0, 0);
     const img = sc.getImageData(0, 0, w, h);                 // 衛星らしい粒状感
@@ -928,6 +971,7 @@
 
   function finish() {
     S.run = false;
+    document.getElementById("stage").classList.remove("run");
     Audio.update(0, 0, 1);
     if (Audio.on && Audio.master) Audio.master.gain.value = 0;
     // 二度刈り = 刈り済みの升目に入り直した回数 / 升目に進入した全回数
@@ -937,10 +981,24 @@
     document.getElementById("endDetail").innerHTML =
       `${S.t.toFixed(1)}秒 ／ 二度刈り ${Math.round(waste * 100)}%<br>
        <span style="opacity:.82">${note}</span>`;
+    showBest(S.t);
     renderSatellite();
     document.getElementById("ovEnd").classList.remove("hidden");
     // 計測が無い環境で例外を出すと描画ループごと止まるので、あれば送るだけ
     if (typeof gtag === "function") gtag("event", "game_finish", { seconds: Math.round(S.t) });
+  }
+
+  // 自己ベスト(秒)は、この端末の中だけに残す。保存できない環境では何も出さない
+  function showBest(sec) {
+    const el = document.getElementById("endBest");
+    el.textContent = "";
+    try {
+      const old = parseFloat(localStorage.getItem("biei-game-best"));
+      if (!(old > 0)) el.textContent = `自己ベスト ${sec.toFixed(1)}秒（はじめての記録）`;
+      else if (sec < old) el.textContent = `自己ベスト更新！（これまで ${old.toFixed(1)}秒）`;
+      else el.textContent = `自己ベスト ${old.toFixed(1)}秒`;
+      if (!(old > 0) || sec < old) localStorage.setItem("biei-game-best", sec.toFixed(2));
+    } catch (e) { el.textContent = ""; }
   }
 
   function step(dt) {
@@ -1036,12 +1094,24 @@
     camera.lookAt(camAim);
   }
 
+  const navH = () => document.querySelector(".site-nav").offsetHeight;
+  let lastW = 0;
   function resize() {
     const w = document.getElementById("stage").clientWidth;
-    const h = Math.round(Math.min(w * 1.15, Math.max(320, innerHeight * 0.62)));
+    // 遊んでいる途中に、ブラウザの帯が出入りして高さだけ変わったときは、そのままにする
+    if (S.run && w === lastW) return;
+    lastW = w;
+    // スマホ: 上のメニューと、下に少し余白(ページを動かすときに指を置く所)を残して、縦いっぱいに
+    const phone = innerWidth <= 600 && innerHeight > innerWidth;
+    const h = Math.round(phone ? Math.min(w * 1.9, Math.max(320, innerHeight - navH() - 44))
+                               : Math.min(w * 1.15, Math.max(320, innerHeight * 0.62)));
     renderer.setSize(w, h, false);
     cv.style.width = w + "px"; cv.style.height = h + "px";
-    camera.aspect = w / h; camera.updateProjectionMatrix();
+    camera.aspect = w / h;
+    // 縦長の画面では、横に見える広さが狭くなりすぎないように、縦の画角を広げる
+    const half = Math.tan(58 / 2 * Math.PI / 180);
+    camera.fov = 2 * Math.atan(Math.max(half, 0.44 / camera.aspect)) * 180 / Math.PI;
+    camera.updateProjectionMatrix();
   }
   addEventListener("resize", resize);
 
@@ -1141,11 +1211,17 @@
   sndBtn.addEventListener("touchend", (e) => { e.preventDefault(); e.stopPropagation(); });
 
   const begin = () => {
+    // 計測が無い環境でも遊べるよう、あれば送るだけ
+    if (typeof gtag === "function") gtag("event", "game_start");
     reset();
     document.getElementById("ov").classList.add("hidden");
     document.getElementById("ovEnd").classList.add("hidden");
     if (Audio.on) Audio.enable(true);        // 中断していた音を戻す
     S.run = true;
+    // 上の「刈り取り ◯%」がメニューの下に隠れないように、枠の上端をメニューのすぐ下に合わせる
+    const stage = document.getElementById("stage");
+    stage.classList.add("run");
+    scrollBy({ top: stage.getBoundingClientRect().top - navH(), behavior: "instant" });
   };
   document.getElementById("start").addEventListener("click", begin);
   document.getElementById("again").addEventListener("click", begin);
